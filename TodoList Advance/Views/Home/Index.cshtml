@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>
+            Manage Your Tasks Easily
+        </h1>
+
+        <p>
+            Stay organized, track progress, and boost productivity
+            with your modern To-do application.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a asp-controller="TodoList"
+               asp-action="CreateTask"
+               class="hero-btn primary-btn">
+
+                Create Task
+
+            </a>
+
+            <a asp-controller="TodoList"
+               asp-action="Dashboard"
+               class="hero-btn secondary-btn">
+
+                View Tasks
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

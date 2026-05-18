@@ -1,0 +1,162 @@
+﻿
+<link rel="stylesheet" href="/css/CreateTask.css" />
+
+
+<div class="todo-wrapper">
+
+    <div class="main-container">
+
+        <div class="header-section">
+            <h1>Task Manager</h1>
+            <p>Organize your tasks and boost productivity</p>
+        </div>
+
+        <form id="taskForm" method="post" asp-controller="TodoList" asp-action="CreateTask" novalidate>
+
+            <input type="hidden" id="taskId" name="Id" />
+
+            <div class="form-group">
+                <label for="title">Task Title</label>
+                <input type="text"
+                       id="title"
+                       name="Title"
+                       placeholder="Enter your task title" required />
+                <span class="error-message">
+                    This field is required
+                </span>
+
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description"
+                          name="Description"
+                          placeholder="Write task details here..." required></textarea>
+                <span class="error-message">
+                    This field is required
+                </span>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="taskProgress">Progress</label>
+                    <select id="taskProgress" name="Progress" required>
+                        <option value="" selected disabled>
+                           Task Progress
+                        </option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                    <span class="error-message">
+                        This field is required
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="Priority" required>
+                        <option value="" selected disabled>
+                            Task Priority
+                        </option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <span class="error-message">
+                        This field is required
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="taskCategories">Category</label>
+                <select id="taskCategories" name="Categories" required>
+                    <option value="" selected disabled>
+                        Task Category
+                    </option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                </select>
+                <span class="error-message">
+                    This field is required
+                </span>
+            </div>
+
+            <button type="submit" class="btn-save">
+                Save Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+
+<script>
+
+
+    document.getElementById("taskForm")
+    .addEventListener("submit", function(e)
+    {
+        let fields = document.querySelectorAll(
+            "#taskForm input[required], #taskForm textarea[required], #taskForm select[required]"
+        );
+
+        let isValid = true;
+
+        fields.forEach(field =>
+        {
+            field.classList.remove("invalid");
+
+            if(field.value.trim() === "" || field.value == null)
+            {
+                field.classList.add("invalid");
+                isValid = false;
+            }
+        });
+
+        if(!isValid)
+        {
+            e.preventDefault();
+        }
+    });
+
+
+</script>
+
+
+<script>
+
+    let fields = document.querySelectorAll(
+        "#taskForm input[required], #taskForm textarea[required], #taskForm select[required]"
+    );
+
+    fields.forEach(field =>
+    {
+        field.addEventListener("input", function ()
+        {
+            if(field.value.trim() !== "")
+            {
+                field.classList.remove("invalid");
+            }
+        });
+
+        field.addEventListener("change", function ()
+        {
+            if(field.value.trim() !== "")
+            {
+                field.classList.remove("invalid");
+            }
+        });
+    });
+
+</script>
